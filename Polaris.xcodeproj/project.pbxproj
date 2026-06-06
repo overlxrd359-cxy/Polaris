@@ -1,0 +1,564 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		000000000000000000000010 /* PlanerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000020 /* PlanerApp.swift */; };
+		000000000000000000000011 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000021 /* AppDelegate.swift */; };
+		000000000000000000000012 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000022 /* ContentView.swift */; };
+		000000000000000000000013 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000023 /* SidebarView.swift */; };
+		000000000000000000000014 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000024 /* WelcomeView.swift */; };
+		000000000000000000000015 /* Color+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000025 /* Color+Theme.swift */; };
+		000000000000000000000016 /* View+Glass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000026 /* View+Glass.swift */; };
+		000000000000000000000017 /* View+Glow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000027 /* View+Glow.swift */; };
+		000000000000000000000018 /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000028 /* GlassCard.swift */; };
+		000000000000000000000019 /* GlowButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000029 /* GlowButton.swift */; };
+		00000000000000000000001A /* GlowCursor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000002A /* GlowCursor.swift */; };
+		00000000000000000000001B /* ProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000002B /* ProgressRing.swift */; };
+		00000000000000000000001C /* NeonDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000002C /* NeonDivider.swift */; };
+		00000000000000000000001D /* TechBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000002D /* TechBackground.swift */; };
+		00000000000000000000001E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000002E /* Assets.xcassets */; };
+		/* Step 2 */
+		000000000000000000000030 /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000031 /* PersistenceController.swift */; };
+		000000000000000000000032 /* PolarisDataModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000033 /* PolarisDataModel.xcdatamodeld */; };
+		000000000000000000000034 /* PlanEntity+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000035 /* PlanEntity+Extensions.swift */; };
+		000000000000000000000036 /* PlanPhase+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000037 /* PlanPhase+Extensions.swift */; };
+		000000000000000000000038 /* DailyLog+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000039 /* DailyLog+Extensions.swift */; };
+		00000000000000000000003A /* AIConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000003B /* AIConfig.swift */; };
+		/* Step 3 */
+		000000000000000000000040 /* AIServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000041 /* AIServiceProtocol.swift */; };
+		000000000000000000000042 /* OpenAIProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000043 /* OpenAIProvider.swift */; };
+		000000000000000000000044 /* GeminiProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000045 /* GeminiProvider.swift */; };
+		000000000000000000000046 /* DeepSeekProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000047 /* DeepSeekProvider.swift */; };
+		000000000000000000000048 /* PlanParserService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000049 /* PlanParserService.swift */; };
+		00000000000000000000004A /* PlanInputViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000004B /* PlanInputViewModel.swift */; };
+		00000000000000000000004C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000004D /* SettingsView.swift */; };
+		00000000000000000000004E /* PlanInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000004F /* PlanInputView.swift */; };
+		000000000000000000000050 /* AIAnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000051 /* AIAnalysisView.swift */; };
+		/* Step 4 */
+		000000000000000000000052 /* PlanPhaseCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000053 /* PlanPhaseCard.swift */; };
+		000000000000000000000054 /* PlanTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000055 /* PlanTimelineView.swift */; };
+		000000000000000000000056 /* PlanDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000057 /* PlanDetailView.swift */; };
+		000000000000000000000058 /* DailyLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000059 /* DailyLogView.swift */; };
+		/* Step 6 */
+		00000000000000000000005A /* AIChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000005B /* AIChatViewModel.swift */; };
+		00000000000000000000005C /* AIChatBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000005D /* AIChatBubble.swift */; };
+		00000000000000000000005E /* AIChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000005F /* AIChatView.swift */; };
+		/* Step 7 */
+		000000000000000000000066 /* MouseTrailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000068 /* MouseTrailView.swift */; };
+		000000000000000000000067 /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000069 /* HapticManager.swift */; };
+		/* Auth / v0.0.2 */
+		000000000000000000000072 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000073 /* KeychainHelper.swift */; };
+		000000000000000000000074 /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000075 /* AuthManager.swift */; };
+		000000000000000000000076 /* AuroraLoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000077 /* AuroraLoginView.swift */; };
+		000000000000000000000078 /* AccountMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000079 /* AccountMenuView.swift */; };
+		/* Theme */
+		00000000000000000000007A /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007B /* ThemeManager.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000020 /* PlanerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanerApp.swift; sourceTree = "<group>"; };
+		000000000000000000000021 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		000000000000000000000022 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		000000000000000000000023 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		000000000000000000000024 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		000000000000000000000025 /* Color+Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Theme.swift"; sourceTree = "<group>"; };
+		000000000000000000000026 /* View+Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Glass.swift"; sourceTree = "<group>"; };
+		000000000000000000000027 /* View+Glow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Glow.swift"; sourceTree = "<group>"; };
+		000000000000000000000028 /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
+		000000000000000000000029 /* GlowButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlowButton.swift; sourceTree = "<group>"; };
+		00000000000000000000002A /* GlowCursor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlowCursor.swift; sourceTree = "<group>"; };
+		00000000000000000000002B /* ProgressRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressRing.swift; sourceTree = "<group>"; };
+		00000000000000000000002C /* NeonDivider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeonDivider.swift; sourceTree = "<group>"; };
+		00000000000000000000002D /* TechBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TechBackground.swift; sourceTree = "<group>"; };
+		00000000000000000000002E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		00000000000000000000002F /* Planer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Planer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		/* Step 2 */
+		000000000000000000000031 /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
+		000000000000000000000033 /* PolarisDataModel.xcdatamodeld */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodeld; path = PolarisDataModel.xcdatamodeld; sourceTree = "<group>"; };
+		000000000000000000000035 /* PlanEntity+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PlanEntity+Extensions.swift"; sourceTree = "<group>"; };
+		000000000000000000000037 /* PlanPhase+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PlanPhase+Extensions.swift"; sourceTree = "<group>"; };
+		000000000000000000000039 /* DailyLog+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DailyLog+Extensions.swift"; sourceTree = "<group>"; };
+		00000000000000000000003B /* AIConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIConfig.swift; sourceTree = "<group>"; };
+		/* Step 3 */
+		000000000000000000000041 /* AIServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIServiceProtocol.swift; sourceTree = "<group>"; };
+		000000000000000000000043 /* OpenAIProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIProvider.swift; sourceTree = "<group>"; };
+		000000000000000000000045 /* GeminiProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiProvider.swift; sourceTree = "<group>"; };
+		000000000000000000000047 /* DeepSeekProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepSeekProvider.swift; sourceTree = "<group>"; };
+		000000000000000000000049 /* PlanParserService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanParserService.swift; sourceTree = "<group>"; };
+		00000000000000000000004B /* PlanInputViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanInputViewModel.swift; sourceTree = "<group>"; };
+		00000000000000000000004D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		00000000000000000000004F /* PlanInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanInputView.swift; sourceTree = "<group>"; };
+		000000000000000000000051 /* AIAnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIAnalysisView.swift; sourceTree = "<group>"; };
+		/* Step 4 */
+		000000000000000000000053 /* PlanPhaseCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanPhaseCard.swift; sourceTree = "<group>"; };
+		000000000000000000000055 /* PlanTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanTimelineView.swift; sourceTree = "<group>"; };
+		000000000000000000000057 /* PlanDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanDetailView.swift; sourceTree = "<group>"; };
+		000000000000000000000059 /* DailyLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyLogView.swift; sourceTree = "<group>"; };
+		/* Step 6 */
+		00000000000000000000005B /* AIChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIChatViewModel.swift; sourceTree = "<group>"; };
+		00000000000000000000005D /* AIChatBubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIChatBubble.swift; sourceTree = "<group>"; };
+		00000000000000000000005F /* AIChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIChatView.swift; sourceTree = "<group>"; };
+		/* Step 7 */
+		000000000000000000000068 /* MouseTrailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouseTrailView.swift; sourceTree = "<group>"; };
+		000000000000000000000069 /* HapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticManager.swift; sourceTree = "<group>"; };
+		/* Auth / v0.0.2 */
+		000000000000000000000073 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		000000000000000000000075 /* AuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthManager.swift; sourceTree = "<group>"; };
+		000000000000000000000077 /* AuroraLoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuroraLoginView.swift; sourceTree = "<group>"; };
+		000000000000000000000079 /* AccountMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountMenuView.swift; sourceTree = "<group>"; };
+		/* Theme */
+		00000000000000000000007B /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000060 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000070 /* = Source root */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000071 /* Planer */,
+				0000000000000000000000C0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000071 /* Planer */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000080 /* Core */,
+				000000000000000000000081 /* Models */,
+				000000000000000000000082 /* Services */,
+				000000000000000000000083 /* ViewModels */,
+				000000000000000000000084 /* Views */,
+				000000000000000000000085 /* Resources */,
+				000000000000000000000086 /* Utilities */,
+				000000000000000000000020 /* PlanerApp.swift */,
+				000000000000000000000021 /* AppDelegate.swift */,
+			);
+			path = PolarisCode;
+			sourceTree = "<group>";
+		};
+		000000000000000000000080 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000090 /* DataModel */,
+				000000000000000000000091 /* Extensions */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		000000000000000000000090 /* DataModel */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000033 /* PolarisDataModel.xcdatamodeld */,
+				000000000000000000000031 /* PersistenceController.swift */,
+			);
+			path = DataModel;
+			sourceTree = "<group>";
+		};
+		000000000000000000000091 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000025 /* Color+Theme.swift */,
+				000000000000000000000026 /* View+Glass.swift */,
+				000000000000000000000027 /* View+Glow.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		000000000000000000000081 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000035 /* PlanEntity+Extensions.swift */,
+				000000000000000000000037 /* PlanPhase+Extensions.swift */,
+				000000000000000000000039 /* DailyLog+Extensions.swift */,
+				00000000000000000000003B /* AIConfig.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		000000000000000000000082 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000092 /* AIService */,
+				000000000000000000000049 /* PlanParserService.swift */,
+				000000000000000000000075 /* AuthManager.swift */,
+				00000000000000000000007B /* ThemeManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		000000000000000000000092 /* AIService */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000041 /* AIServiceProtocol.swift */,
+				000000000000000000000043 /* OpenAIProvider.swift */,
+				000000000000000000000045 /* GeminiProvider.swift */,
+				000000000000000000000047 /* DeepSeekProvider.swift */,
+			);
+			path = AIService;
+			sourceTree = "<group>";
+		};
+		000000000000000000000083 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000004B /* PlanInputViewModel.swift */,
+				00000000000000000000005B /* AIChatViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		000000000000000000000084 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000093 /* Main */,
+				000000000000000000000094 /* Plan */,
+				000000000000000000000095 /* AI */,
+				000000000000000000000096 /* Settings */,
+				000000000000000000000097 /* Components */,
+				000000000000000000000098 /* Auth */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		000000000000000000000098 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000077 /* AuroraLoginView.swift */,
+				000000000000000000000079 /* AccountMenuView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		000000000000000000000085 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000002E /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		000000000000000000000086 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000069 /* HapticManager.swift */,
+				000000000000000000000073 /* KeychainHelper.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		000000000000000000000093 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000022 /* ContentView.swift */,
+				000000000000000000000023 /* SidebarView.swift */,
+				000000000000000000000024 /* WelcomeView.swift */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		000000000000000000000094 /* Plan */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000004F /* PlanInputView.swift */,
+				000000000000000000000053 /* PlanPhaseCard.swift */,
+				000000000000000000000055 /* PlanTimelineView.swift */,
+				000000000000000000000057 /* PlanDetailView.swift */,
+				000000000000000000000059 /* DailyLogView.swift */,
+			);
+			path = Plan;
+			sourceTree = "<group>";
+		};
+		000000000000000000000095 /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000051 /* AIAnalysisView.swift */,
+				00000000000000000000005D /* AIChatBubble.swift */,
+				00000000000000000000005F /* AIChatView.swift */,
+			);
+			path = AI;
+			sourceTree = "<group>";
+		};
+		000000000000000000000096 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000004D /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		000000000000000000000097 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000028 /* GlassCard.swift */,
+				000000000000000000000029 /* GlowButton.swift */,
+				00000000000000000000002A /* GlowCursor.swift */,
+				00000000000000000000002B /* ProgressRing.swift */,
+				00000000000000000000002C /* NeonDivider.swift */,
+				00000000000000000000002D /* TechBackground.swift */,
+				000000000000000000000068 /* MouseTrailView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000C0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000002F /* Planer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000100 /* Planer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000110 /* Build configuration list for PBXNativeTarget "Planer" */;
+			buildPhases = (
+				000000000000000000000101 /* Sources */,
+				000000000000000000000060 /* Frameworks */,
+				000000000000000000000102 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Planer;
+			productName = Planer;
+			productReference = 00000000000000000000002F /* Planer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000120 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					000000000000000000000100 = {
+						CreatedOnToolsVersion = 15.2;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000130 /* Build configuration list for PBXProject "Planer" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000070 /* = Source root */;
+			productRefGroup = 0000000000000000000000C0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000100 /* Planer */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000102 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000001E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000101 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000010 /* PlanerApp.swift in Sources */,
+				000000000000000000000011 /* AppDelegate.swift in Sources */,
+				000000000000000000000012 /* ContentView.swift in Sources */,
+				000000000000000000000013 /* SidebarView.swift in Sources */,
+				000000000000000000000014 /* WelcomeView.swift in Sources */,
+				000000000000000000000015 /* Color+Theme.swift in Sources */,
+				000000000000000000000016 /* View+Glass.swift in Sources */,
+				000000000000000000000017 /* View+Glow.swift in Sources */,
+				000000000000000000000018 /* GlassCard.swift in Sources */,
+				000000000000000000000019 /* GlowButton.swift in Sources */,
+				00000000000000000000001A /* GlowCursor.swift in Sources */,
+				00000000000000000000001B /* ProgressRing.swift in Sources */,
+				00000000000000000000001C /* NeonDivider.swift in Sources */,
+				00000000000000000000001D /* TechBackground.swift in Sources */,
+				/* Step 2 */
+				000000000000000000000030 /* PersistenceController.swift in Sources */,
+				000000000000000000000032 /* PolarisDataModel.xcdatamodeld in Sources */,
+				000000000000000000000034 /* PlanEntity+Extensions.swift in Sources */,
+				000000000000000000000036 /* PlanPhase+Extensions.swift in Sources */,
+				000000000000000000000038 /* DailyLog+Extensions.swift in Sources */,
+				00000000000000000000003A /* AIConfig.swift in Sources */,
+				/* Step 3 */
+				000000000000000000000040 /* AIServiceProtocol.swift in Sources */,
+				000000000000000000000042 /* OpenAIProvider.swift in Sources */,
+				000000000000000000000044 /* GeminiProvider.swift in Sources */,
+				000000000000000000000046 /* DeepSeekProvider.swift in Sources */,
+				000000000000000000000048 /* PlanParserService.swift in Sources */,
+				00000000000000000000004A /* PlanInputViewModel.swift in Sources */,
+				00000000000000000000004C /* SettingsView.swift in Sources */,
+				00000000000000000000004E /* PlanInputView.swift in Sources */,
+				000000000000000000000050 /* AIAnalysisView.swift in Sources */,
+				/* Step 4 */
+				000000000000000000000052 /* PlanPhaseCard.swift in Sources */,
+				000000000000000000000054 /* PlanTimelineView.swift in Sources */,
+				000000000000000000000056 /* PlanDetailView.swift in Sources */,
+				000000000000000000000058 /* DailyLogView.swift in Sources */,
+				/* Step 6 */
+				00000000000000000000005A /* AIChatViewModel.swift in Sources */,
+				00000000000000000000005C /* AIChatBubble.swift in Sources */,
+				00000000000000000000005E /* AIChatView.swift in Sources */,
+				/* Step 7 */
+				000000000000000000000066 /* MouseTrailView.swift in Sources */,
+				000000000000000000000067 /* HapticManager.swift in Sources */,
+				/* Auth / v0.0.2 */
+				000000000000000000000072 /* KeychainHelper.swift in Sources */,
+				000000000000000000000074 /* AuthManager.swift in Sources */,
+				000000000000000000000076 /* AuroraLoginView.swift in Sources */,
+				000000000000000000000078 /* AccountMenuView.swift in Sources */,
+				/* Theme */
+				00000000000000000000007A /* ThemeManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000140 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000000141 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		000000000000000000000142 /* Debug (Target) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2025 Planer. All rights reserved.";
+				INFOPLIST_KEY_NSMainStoryboardFile = "";
+				INFOPLIST_KEY_NSPrincipalClass = "";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+				MARKETING_VERSION = 0.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.polaris.app;
+				PRODUCT_NAME = Polaris;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		000000000000000000000143 /* Release (Target) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2025 Planer. All rights reserved.";
+				INFOPLIST_KEY_NSMainStoryboardFile = "";
+				INFOPLIST_KEY_NSPrincipalClass = "";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+				MARKETING_VERSION = 0.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.polaris.app;
+				PRODUCT_NAME = Polaris;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000110 /* Build configuration list for PBXNativeTarget "Planer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000142 /* Debug (Target) */,
+				000000000000000000000143 /* Release (Target) */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000130 /* Build configuration list for PBXProject "Planer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000140 /* Debug */,
+				000000000000000000000141 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000120 /* Project object */;
+}

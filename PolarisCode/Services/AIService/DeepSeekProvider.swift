@@ -33,4 +33,8 @@ struct DeepSeekProvider: AIServiceProtocol {
     func analyzeDailyProgress(todaySummary: String, phases: [PhaseProgressInfo], context: AIChatContext) async throws -> DailyProgressResult {
         try await openAIProvider.analyzeDailyProgress(todaySummary: todaySummary, phases: phases, context: context)
     }
+
+    func modifyPlan(existingPlan: ParsedPlan, instructions: String, planName: String) async throws -> ParsedPlan {
+        try await openAIProvider.modifyPlan(existingPlan: existingPlan, instructions: instructions, planName: planName)
+    }
 }

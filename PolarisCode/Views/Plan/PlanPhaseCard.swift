@@ -10,6 +10,7 @@ struct PlanPhaseCard: View {
     var onToggleComplete: (() -> Void)?
 
     @State private var isHovering = false
+    private var l10n: L10n { L10n() }
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
@@ -94,16 +95,16 @@ struct PlanPhaseCard: View {
                         Text("\(Int(phase.phaseProgress * 100))%")
                             .font(.caption2.weight(.bold))
                             .foregroundColor(.accentPrimary)
-                        Text("complete")
+                        Text(l10n.completePct)
                             .font(.caption2)
                             .foregroundColor(.textTertiary)
                     }
                 } else if phase.isCompleted {
-                    Text("Done")
+                    Text(l10n.completed)
                         .font(.caption.weight(.medium))
                         .foregroundColor(.statusCompleted)
                 } else {
-                    Text("\(phase.durationDays)d")
+                    Text(l10n.durationDays(Int(phase.durationDays)))
                         .font(.caption)
                         .foregroundColor(.textTertiary)
                 }
@@ -149,7 +150,7 @@ struct PlanPhaseCard: View {
                 HStack {
                     if !phase.isCompleted && phase.isActive {
                         GlowButton(
-                            title: "Mark Complete",
+                            title: l10n.markComplete,
                             systemImage: "checkmark.circle",
                             action: {
                                 withAnimation(.spring(response: 0.4)) {
@@ -162,7 +163,7 @@ struct PlanPhaseCard: View {
                         .transition(.scale.combined(with: .opacity))
                     } else if phase.isCompleted {
                         GlowButton(
-                            title: "Reopen",
+                            title: l10n.reopen,
                             systemImage: "arrow.uturn.backward",
                             action: { onToggleComplete?() },
                             isPrimary: false

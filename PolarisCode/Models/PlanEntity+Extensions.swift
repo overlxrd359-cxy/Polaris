@@ -7,7 +7,7 @@ extension PlanEntity {
 
     // MARK: - Safe Unwrap Helpers
 
-    var safeName: String { name ?? "Untitled Plan" }
+    var safeName: String { name ?? (L10n().locale == .chinese ? "未命名计划" : "Untitled Plan") }
     var safeID: UUID { id ?? UUID() }
     var safeStartDate: Date { startDate ?? Date() }
     var safeRawInput: String { rawInput ?? "" }

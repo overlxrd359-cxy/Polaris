@@ -7,6 +7,8 @@ struct AIChatBubble: View {
     var message: AIChatMessage
     var isStreaming: Bool = false
 
+    private var l10n: L10n { L10n() }
+
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
             // Avatar
@@ -15,7 +17,7 @@ struct AIChatBubble: View {
             // Content
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
-                    Text(message.role == .assistant ? "Polaris AI" : "You")
+                    Text(message.role == .assistant ? l10n.polarisAI : l10n.you)
                         .font(.caption.weight(.semibold))
                         .foregroundColor(message.role == .assistant ? .accentPrimary : .accentCyan)
 

@@ -7,6 +7,7 @@ struct AIAnalysisView: View {
     @Binding var parsedPlan: ParsedPlan?
     @Binding var planName: String
     var isLoading: Bool
+    private var l10n: L10n { L10n() }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -15,7 +16,7 @@ struct AIAnalysisView: View {
                 Image(systemName: "sparkle.magnifyingglass")
                     .foregroundColor(.accentPrimary)
                     .pulsingGlow(color: .accentPrimary, minRadius: 2, maxRadius: 8)
-                Text("AI Analysis")
+                Text(l10n.aiAnalysisTitle)
                     .font(.headline)
                     .foregroundColor(.textPrimary)
                 Spacer()
@@ -55,11 +56,11 @@ struct AIAnalysisView: View {
                 }
             }
 
-            Text("AI is analyzing your plan...")
+            Text(l10n.aiAnalyzing)
                 .font(.callout)
                 .foregroundColor(.textSecondary)
 
-            Text("Extracting phases, time points, and milestones")
+            Text(l10n.extractingPhases)
                 .font(.caption)
                 .foregroundColor(.textTertiary)
         }
@@ -79,7 +80,7 @@ struct AIAnalysisView: View {
             Image(systemName: "text.badge.plus")
                 .font(.system(size: 32))
                 .foregroundColor(.textTertiary)
-            Text("Enter your plan and tap Parse to see the AI analysis here")
+            Text(l10n.enterPlanPrompt)
                 .font(.callout)
                 .foregroundColor(.textTertiary)
                 .multilineTextAlignment(.center)
@@ -94,9 +95,9 @@ struct AIAnalysisView: View {
         VStack(alignment: .leading, spacing: 16) {
             // Overview
             HStack(spacing: 20) {
-                StatBadge(icon: "calendar", label: "Duration", value: "\(plan.totalDays) days")
-                StatBadge(icon: "square.stack.3d.up", label: "Phases", value: "\(plan.phases.count)")
-                StatBadge(icon: "clock", label: "Est. End", value: estimatedEndDate(from: plan))
+                StatBadge(icon: "calendar", label: l10n.duration, value: l10n.durationDays(plan.totalDays))
+                StatBadge(icon: "square.stack.3d.up", label: l10n.phases, value: "\(plan.phases.count)")
+                StatBadge(icon: "clock", label: l10n.estimatedEnd, value: estimatedEndDate(from: plan))
             }
 
             NeonDivider(opacity: 0.3)
@@ -126,7 +127,7 @@ struct AIAnalysisView: View {
                                 .foregroundColor(.textSecondary)
                                 .lineLimit(2)
 
-                            Text("Day \(phase.dayStart) – \(phase.dayEnd)")
+                            Text(l10n.dayRangeAI(phase.dayStart, phase.dayEnd))
                                 .font(.caption2)
                                 .foregroundColor(.textTertiary)
                         }
@@ -134,7 +135,7 @@ struct AIAnalysisView: View {
                         Spacer()
 
                         // Duration badge
-                        Text("\(phase.dayEnd - phase.dayStart + 1)d")
+                        Text(l10n.durationDays(phase.dayEnd - phase.dayStart + 1))
                             .font(.caption2.weight(.medium))
                             .foregroundColor(.accentCyan)
                             .padding(.horizontal, 8)

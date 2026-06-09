@@ -15,16 +15,17 @@ struct PlanTimelineView: View {
     private let dayWidth: CGFloat = 8
     private let headerHeight: CGFloat = 32
     private let labelWidth: CGFloat = 140
+    private var l10n: L10n { L10n() }
 
     var body: some View {
         VStack(spacing: 0) {
             // Title
             HStack {
-                Label("Timeline", systemImage: "rectangle.split.2x1")
+                Label(l10n.timelineTitle, systemImage: "rectangle.split.2x1")
                     .font(.headline)
                     .foregroundColor(.textPrimary)
                 Spacer()
-                Text("Day 1–\(totalDays)")
+                Text(l10n.dayRangeText(1, totalDays))
                     .font(.caption)
                     .foregroundColor(.textSecondary)
             }
@@ -44,7 +45,7 @@ struct PlanTimelineView: View {
             Image(systemName: "calendar.badge.exclamationmark")
                 .font(.title2)
                 .foregroundColor(.textTertiary)
-            Text("No timeline data available")
+            Text(l10n.noTimelineData)
                 .font(.caption)
                 .foregroundColor(.textTertiary)
         }
@@ -176,7 +177,7 @@ struct PlanTimelineView: View {
         }
         .overlay(alignment: .bottom) {
             if selectedPhaseID == phase.id {
-                Text("\(phase.dayRangeString) · \(phase.durationDays) days")
+                Text("\(phase.dayRangeString) · \(l10n.durationDays(Int(phase.durationDays)))")
                     .font(.caption2)
                     .foregroundColor(.textSecondary)
                     .padding(.top, 2)
@@ -196,7 +197,7 @@ struct PlanTimelineView: View {
                 .frame(height: 1)
 
             // "Today" label
-            Text("TODAY")
+            Text(l10n.todayLabel)
                 .font(.system(size: 7, weight: .bold))
                 .foregroundColor(.accentPrimary)
                 .padding(.horizontal, 4)

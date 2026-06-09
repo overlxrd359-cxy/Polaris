@@ -124,6 +124,48 @@ struct GeminiProvider: AIServiceProtocol {
         return try parseJSONResponse(response)
     }
 
+    // MARK: - Modify Plan
+
+    func modifyPlan(
+        existingPlan: ParsedPlan,
+        instructions: String,
+        planName: String
+    ) async throws -> ParsedPlan {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .prettyPrinted
+        let planJSON = (try? String(data: encoder.encode(existingPlan), encoding: .utf8)) ?? "{}"
+
+        let prompt = """
+        You are a plan editing assistant. Given an existing structured study/work plan and the user's \
+        modification instructions, return the modified plan in the same JSON format.
+
+        RULES:
+        1. Apply only the changes the user requests — keep everything else unchanged.
+        2. If the user asks to add a phase, insert it at the correct position.
+        3. If the user asks to remove/modify a phase, update it accordingly.
+        4. If day durations change, adjust dayStart/dayEnd to keep phases sequential and non-overlapping.
+        5. Recalculate totalDays as the max dayEnd across all phases.
+
+        Existing plan:
+        \(planJSON)
+
+        User instructions:
+        \(instructions)
+
+        Return ONLY valid JSON (no markdown code blocks):
+        {
+          "name": "Plan Name",
+          "phases": [
+            {"title": "Phase Title", "description": "What to do", "dayStart": 1, "dayEnd": 7}
+          ],
+          "totalDays": 30
+        }
+        """
+
+        let response = try await makeGeminiRequest(prompt: prompt, streaming: false)
+        return try parseJSONResponse(response)
+    }
+
     // MARK: - Gemini Request
 
     private func makeGeminiRequest(

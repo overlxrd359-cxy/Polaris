@@ -196,6 +196,61 @@ struct OpenAIProvider: AIServiceProtocol {
         return try JSONDecoder().decode(DailyProgressResult.self, from: data)
     }
 
+    // MARK: - Modify Plan
+
+    func modifyPlan(
+        existingPlan: ParsedPlan,
+        instructions: String,
+        planName: String
+    ) async throws -> ParsedPlan {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .prettyPrinted
+        let planJSON = (try? String(data: encoder.encode(existingPlan), encoding: .utf8)) ?? "{}"
+
+        let systemPrompt = """
+        You are a plan editing assistant. Given an existing structured study/work plan and the user's \
+        modification instructions, return the modified plan in the same JSON format.
+
+        RULES:
+        1. Apply only the changes the user requests — keep everything else unchanged.
+        2. If the user asks to add a phase, insert it at the correct position.
+        3. If the user asks to remove/modify a phase, update it accordingly.
+        4. If day durations change, adjust dayStart/dayEnd to keep phases sequential and non-overlapping.
+        5. Recalculate totalDays as the max dayEnd across all phases.
+        6. Keep phase titles and descriptions clear and concise.
+
+        Existing plan:
+        \(planJSON)
+
+        Return ONLY a valid JSON object with this exact structure:
+        {
+          "name": "Plan Name",
+          "phases": [
+            {"title": "Phase Title", "description": "What to do", "dayStart": 1, "dayEnd": 7}
+          ],
+          "totalDays": 30
+        }
+        """
+
+        let messages: [[String: String]] = [
+            ["role": "system", "content": systemPrompt],
+            ["role": "user", "content": instructions],
+        ]
+
+        let response = try await makeRequest(messages: messages, responseFormat: "json_object")
+
+        guard let data = response.data(using: .utf8) else {
+            throw AIServiceError.parseError("Failed to convert response to data")
+        }
+
+        let decoder = JSONDecoder()
+        do {
+            return try decoder.decode(ParsedPlan.self, from: data)
+        } catch {
+            throw AIServiceError.parseError("JSON decode failed: \(error.localizedDescription). Response: \(response.prefix(200))")
+        }
+    }
+
     // MARK: - HTTP Request
 
     private func makeRequest(

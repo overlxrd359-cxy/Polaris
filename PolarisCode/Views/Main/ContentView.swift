@@ -76,7 +76,9 @@ struct ContentView: View {
                     .transition(.move(edge: .trailing).combined(with: .opacity))
                 } else if let selectedID = selectedPlanID,
                           let plan = plans.first(where: { $0.id == selectedID }) {
-                    PlanDetailView(plan: plan)
+                    PlanDetailView(plan: plan, onDelete: {
+                        selectedPlanID = nil
+                    })
                         .transition(.asymmetric(
                             insertion: .move(edge: .trailing).combined(with: .opacity),
                             removal: .move(edge: .leading).combined(with: .opacity)

@@ -6,7 +6,8 @@ extension PlanPhase {
 
     // MARK: - Safe Unwrap Helpers
 
-    var safeTitle: String { title ?? "Untitled Phase" }
+    private var l10n: L10n { L10n() }
+    var safeTitle: String { title ?? (L10n().locale == .chinese ? "未命名阶段" : "Untitled Phase") }
     var safeDescription: String { desc ?? "" }
 
     // MARK: - Progress
@@ -38,7 +39,8 @@ extension PlanPhase {
 
     /// Formatted day range string (e.g., "Day 1–7")
     var dayRangeString: String {
-        "Day \(dayStart)–\(dayEnd)"
+        let l = L10n()
+        return l.dayRangeAI(Int(dayStart), Int(dayEnd))
     }
 
     /// Whether this phase is currently active

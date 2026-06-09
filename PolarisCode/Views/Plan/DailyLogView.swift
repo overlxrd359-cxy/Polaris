@@ -13,11 +13,12 @@ struct DailyLogView: View {
     @FocusState private var isFocused: Bool
 
     private let context = PersistenceController.shared.viewContext
+    private var l10n: L10n { L10n() }
 
     var body: some View {
         GlassCardWithHeader(
-            title: "Today's Log",
-            subtitle: "Day \(plan.currentDay) · \(Date().formatted(date: .abbreviated, time: .omitted))",
+            title: l10n.todayLog,
+            subtitle: "\(l10n.dayOfTotal(plan.currentDay, plan.totalDays)) · \(Date().formatted(date: .abbreviated, time: .omitted))",
             systemImage: "pencil.and.list.clipboard"
         ) {
             VStack(spacing: 12) {
@@ -44,7 +45,7 @@ struct DailyLogView: View {
             HStack {
                 Image(systemName: log.isComplete ? "checkmark.circle.fill" : "circle.dotted")
                     .foregroundColor(log.isComplete ? .statusCompleted : .statusInProgress)
-                Text(log.summary ?? "No summary")
+                Text(log.summary ?? l10n.noSummary)
                     .font(.callout)
                     .foregroundColor(.textPrimary)
                 Spacer()
@@ -81,7 +82,7 @@ struct DailyLogView: View {
                 .focused($isFocused)
                 .overlay {
                     if logText.isEmpty && !isFocused {
-                        Text("What did you accomplish today? How many hours? What did you learn?...")
+                        Text(l10n.whatAccomplished)
                             .font(.callout)
                             .foregroundColor(.textTertiary)
                             .padding(.horizontal, 14)
@@ -93,7 +94,7 @@ struct DailyLogView: View {
 
             HStack {
                 Toggle(isOn: $isComplete) {
-                    Text("Mark day as complete")
+                    Text(l10n.markDayComplete)
                         .font(.caption)
                         .foregroundColor(.textSecondary)
                 }
@@ -101,7 +102,7 @@ struct DailyLogView: View {
 
                 Spacer()
 
-                GlowButton(title: "Save Log", systemImage: "square.and.arrow.down", action: {
+                GlowButton(title: l10n.saveLog, systemImage: "square.and.arrow.down", action: {
                     saveLog()
                 }, glowColor: .accentPrimary)
                 .disabled(logText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -113,10 +114,10 @@ struct DailyLogView: View {
 
     private var quickStats: some View {
         HStack(spacing: 20) {
-            StatItem(icon: "flag.checkered", value: "\(plan.completedPhaseCount)/\(plan.totalPhaseCount)", label: "Phases")
-            StatItem(icon: "calendar", value: "\(plan.currentDay)/\(plan.totalDays)", label: "Days")
-            StatItem(icon: "chart.line.uptrend.xyaxis", value: "\(Int(plan.progressPercent * 100))%", label: "Progress")
-            StatItem(icon: "clock", value: "\(plan.daysRemaining)", label: "Remaining")
+            StatItem(icon: "flag.checkered", value: "\(plan.completedPhaseCount)/\(plan.totalPhaseCount)", label: l10n.phases)
+            StatItem(icon: "calendar", value: "\(plan.currentDay)/\(plan.totalDays)", label: l10n.days)
+            StatItem(icon: "chart.line.uptrend.xyaxis", value: "\(Int(plan.progressPercent * 100))%", label: l10n.progress)
+            StatItem(icon: "clock", value: "\(plan.daysRemaining)", label: l10n.daysRemaining)
         }
     }
 

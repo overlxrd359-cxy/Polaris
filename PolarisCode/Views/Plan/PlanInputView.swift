@@ -10,6 +10,7 @@ struct PlanInputView: View {
 
     @State private var showSettings = false
     @State private var showStartDatePicker = false
+    private var l10n: L10n { L10n() }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -70,7 +71,7 @@ struct PlanInputView: View {
 
     private var headerView: some View {
         HStack {
-            Label("New Plan", systemImage: "doc.text.below.ecg")
+            Label(l10n.newPlan, systemImage: "doc.text.below.ecg")
                 .font(.title2.weight(.bold))
                 .foregroundColor(.textPrimary)
 
@@ -89,10 +90,10 @@ struct PlanInputView: View {
         HStack(spacing: 16) {
             // Plan Name
             VStack(alignment: .leading, spacing: 6) {
-                Text("Plan Name")
+                Text(l10n.planName)
                     .font(.caption)
                     .foregroundColor(.textSecondary)
-                TextField("e.g., iOS Development Roadmap", text: $viewModel.planName)
+                TextField(l10n.planNamePlaceholder, text: $viewModel.planName)
                     .textFieldStyle(.plain)
                     .padding(10)
                     .glass(cornerRadius: 8)
@@ -103,7 +104,7 @@ struct PlanInputView: View {
 
             // Start Date
             VStack(alignment: .leading, spacing: 6) {
-                Text("Start Date")
+                Text(l10n.startDate)
                     .font(.caption)
                     .foregroundColor(.textSecondary)
                 DatePicker("", selection: $viewModel.startDate, displayedComponents: .date)
@@ -120,8 +121,8 @@ struct PlanInputView: View {
 
     private var textInputSection: some View {
         GlassCardWithHeader(
-            title: "Your Plan",
-            subtitle: "Paste your study or work plan below — the more detail, the better",
+            title: l10n.yourPlan,
+            subtitle: l10n.pastePlanHint,
             systemImage: "text.alignleft"
         ) {
             VStack(spacing: 0) {
@@ -146,7 +147,7 @@ struct PlanInputView: View {
                     }
 
                 HStack {
-                    Text("\(viewModel.planText.count) characters")
+                    Text(l10n.charactersCount(viewModel.planText.count))
                         .font(.caption2)
                         .foregroundColor(.textTertiary)
                     Spacer()
@@ -181,17 +182,17 @@ struct PlanInputView: View {
                 .font(.title3)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("No API Key Configured")
+                Text(l10n.noAPIKeyTitle)
                     .font(.callout.weight(.medium))
                     .foregroundColor(.textPrimary)
-                Text("An AI provider API key is required to parse plans.")
+                Text(l10n.apiKeyRequiredMsg)
                     .font(.caption)
                     .foregroundColor(.textSecondary)
             }
 
             Spacer()
 
-            GlowButton(title: "Settings", systemImage: "gear", action: {
+            GlowButton(title: l10n.settings, systemImage: "gear", action: {
                 showSettings = true
             }, isPrimary: false)
         }
@@ -203,7 +204,7 @@ struct PlanInputView: View {
 
     private var parseButton: some View {
         GlowButton(
-            title: viewModel.isLoading ? "Analyzing with AI..." : "Parse Plan with AI",
+            title: viewModel.isLoading ? l10n.analyzingPlanBtn : l10n.parsePlanBtn,
             systemImage: viewModel.isLoading ? "hourglass" : "sparkle",
             action: {
                 Task { await viewModel.parsePlan() }
@@ -241,17 +242,17 @@ struct PlanInputView: View {
 
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Ready to save?")
+                    Text(l10n.readyToSave)
                         .font(.headline)
                         .foregroundColor(.textPrimary)
-                    Text("\(viewModel.parsedPlan?.phases.count ?? 0) phases · \(viewModel.parsedPlan?.totalDays ?? 0) days")
+                    Text(l10n.phasesCountDays(viewModel.parsedPlan?.phases.count ?? 0, viewModel.parsedPlan?.totalDays ?? 0))
                         .font(.caption)
                         .foregroundColor(.textSecondary)
                 }
 
                 Spacer()
 
-                GlowButton(title: "Save Plan", systemImage: "square.and.arrow.down.fill", action: {
+                GlowButton(title: l10n.savePlan, systemImage: "square.and.arrow.down.fill", action: {
                     let context = PersistenceController.shared.viewContext
                     let plan = viewModel.savePlan(context: context)
                     onPlanCreated?(plan)

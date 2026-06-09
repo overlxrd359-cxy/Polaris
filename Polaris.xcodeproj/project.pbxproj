@@ -58,6 +58,9 @@
 		000000000000000000000078 /* AccountMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000079 /* AccountMenuView.swift */; };
 		/* Theme */
 		00000000000000000000007A /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007B /* ThemeManager.swift */; };
+		/* Plan Edit */
+		00000000000000000000007C /* PlanEditViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007D /* PlanEditViewModel.swift */; };
+		00000000000000000000007E /* PlanEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007F /* PlanEditView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -113,6 +116,9 @@
 		000000000000000000000079 /* AccountMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountMenuView.swift; sourceTree = "<group>"; };
 		/* Theme */
 		00000000000000000000007B /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
+		/* Plan Edit */
+		00000000000000000000007D /* PlanEditViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanEditViewModel.swift; sourceTree = "<group>"; };
+		00000000000000000000007F /* PlanEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanEditView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -216,6 +222,7 @@
 			children = (
 				00000000000000000000004B /* PlanInputViewModel.swift */,
 				00000000000000000000005B /* AIChatViewModel.swift */,
+				00000000000000000000007D /* PlanEditViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -277,6 +284,7 @@
 				000000000000000000000055 /* PlanTimelineView.swift */,
 				000000000000000000000057 /* PlanDetailView.swift */,
 				000000000000000000000059 /* DailyLogView.swift */,
+				00000000000000000000007F /* PlanEditView.swift */,
 			);
 			path = Plan;
 			sourceTree = "<group>";
@@ -440,6 +448,9 @@
 				000000000000000000000078 /* AccountMenuView.swift in Sources */,
 				/* Theme */
 				00000000000000000000007A /* ThemeManager.swift in Sources */,
+				/* Plan Edit */
+				00000000000000000000007C /* PlanEditViewModel.swift in Sources */,
+				00000000000000000000007E /* PlanEditView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

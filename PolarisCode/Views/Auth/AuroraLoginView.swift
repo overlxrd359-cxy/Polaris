@@ -10,6 +10,7 @@ struct AuroraLoginView: View {
     @State private var isRegistering = false
     @State private var shakeOffset: CGFloat = 0
     @State private var auroraPhase: CGFloat = 0
+    private var l10n: L10n { L10n() }
 
     var body: some View {
         ZStack {
@@ -117,10 +118,10 @@ struct AuroraLoginView: View {
 
             // Tagline
             VStack(spacing: 6) {
-                Text("Navigate your journey")
+                Text(l10n.navigateJourney)
                     .font(.system(size: 14, weight: .medium, design: .rounded))
                     .foregroundColor(.textSecondary)
-                Text("AI-powered planning,\npersonal growth tracking.")
+                Text(l10n.aiPoweredPlanning)
                     .font(.system(size: 12, weight: .regular, design: .rounded))
                     .foregroundColor(.textTertiary)
                     .multilineTextAlignment(.center)
@@ -130,9 +131,9 @@ struct AuroraLoginView: View {
 
             // Feature dots
             HStack(spacing: 20) {
-                FeatureDot(icon: "sparkle", text: "AI Planning")
-                FeatureDot(icon: "chart.line.uptrend.xyaxis", text: "Progress")
-                FeatureDot(icon: "lock.shield", text: "Secure")
+                FeatureDot(icon: "sparkle", text: l10n.aiPlanningFeature)
+                FeatureDot(icon: "chart.line.uptrend.xyaxis", text: l10n.progressFeature)
+                FeatureDot(icon: "lock.shield", text: l10n.secureFeature)
             }
             .padding(.bottom, 24)
         }
@@ -147,11 +148,11 @@ struct AuroraLoginView: View {
             Spacer()
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(isRegistering ? "Create Account" : "Welcome Back")
+                Text(isRegistering ? l10n.createAccount : l10n.welcomeBack)
                     .font(.title2.weight(.bold))
                     .foregroundColor(.textPrimary)
 
-                Text(isRegistering ? "Start your journey with Polaris" : "Sign in to continue your journey")
+                Text(isRegistering ? l10n.startJourney : l10n.signInToContinue)
                     .font(.caption)
                     .foregroundColor(.textSecondary)
             }
@@ -160,14 +161,14 @@ struct AuroraLoginView: View {
 
             // Username
             VStack(alignment: .leading, spacing: 6) {
-                Text("Username")
+                Text(l10n.username)
                     .font(.caption.weight(.medium))
                     .foregroundColor(.textSecondary)
                 HStack(spacing: 10) {
                     Image(systemName: "person")
                         .font(.callout)
                         .foregroundColor(.textTertiary)
-                    TextField("Enter username", text: $username)
+                    TextField(l10n.enterUsername, text: $username)
                         .textFieldStyle(.plain)
                         .font(.callout)
                         .foregroundColor(.textPrimary)
@@ -179,14 +180,14 @@ struct AuroraLoginView: View {
 
             // Password
             VStack(alignment: .leading, spacing: 6) {
-                Text("Password")
+                Text(l10n.password)
                     .font(.caption.weight(.medium))
                     .foregroundColor(.textSecondary)
                 HStack(spacing: 10) {
                     Image(systemName: "lock")
                         .font(.callout)
                         .foregroundColor(.textTertiary)
-                    SecureField("Enter password", text: $password)
+                    SecureField(l10n.enterPassword, text: $password)
                         .textFieldStyle(.plain)
                         .font(.callout)
                         .foregroundColor(.textPrimary)
@@ -200,7 +201,7 @@ struct AuroraLoginView: View {
             // Auto-login checkbox
             HStack {
                 Toggle(isOn: $auth.autoLoginEnabled) {
-                    Text("Remember me")
+                    Text(l10n.rememberMe)
                         .font(.caption)
                         .foregroundColor(.textSecondary)
                 }
@@ -228,7 +229,7 @@ struct AuroraLoginView: View {
             // Buttons
             VStack(spacing: 10) {
                 GlowButton(
-                    title: isRegistering ? "Create Account" : "Sign In",
+                    title: isRegistering ? l10n.createAccount : l10n.signIn,
                     systemImage: "arrow.right",
                     action: { handleSubmit() },
                     glowColor: .accentPrimary,
@@ -241,7 +242,7 @@ struct AuroraLoginView: View {
                         auth.authError = nil
                     }
                 }) {
-                    Text(isRegistering ? "Already have an account? Sign in" : "No account? Create one")
+                    Text(isRegistering ? l10n.hasAccount : l10n.noAccount)
                         .font(.caption)
                         .foregroundColor(.accentCyan)
                 }

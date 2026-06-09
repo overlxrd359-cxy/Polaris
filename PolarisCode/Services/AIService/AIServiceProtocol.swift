@@ -90,6 +90,13 @@ protocol AIServiceProtocol {
         phases: [PhaseProgressInfo],
         context: AIChatContext
     ) async throws -> DailyProgressResult
+
+    /// Modify an existing plan based on user instructions
+    func modifyPlan(
+        existingPlan: ParsedPlan,
+        instructions: String,
+        planName: String
+    ) async throws -> ParsedPlan
 }
 
 // MARK: - Phase Progress Info (input for AI)

@@ -10,12 +10,13 @@ struct SettingsView: View {
     @State private var showingKeyAlert = false
     @State private var showLanguageRestartAlert = false
     @Environment(\.dismiss) private var dismiss
+    private var l10n: L10n { L10n() }
 
     var body: some View {
         VStack(spacing: 0) {
             // Header
             HStack {
-                Label("Settings", systemImage: "gear")
+                Label(l10n.settings, systemImage: "gear")
                     .font(.title2.weight(.bold))
                     .foregroundColor(.textPrimary)
                 Spacer()
@@ -59,16 +60,16 @@ struct SettingsView: View {
         }
         .frame(width: 480, height: 500)
         .background(TechBackground())
-        .alert("Restart Required", isPresented: $showLanguageRestartAlert) {
-            Button("Cancel", role: .cancel) {
+        .alert(l10n.restartRequired, isPresented: $showLanguageRestartAlert) {
+            Button(l10n.cancel, role: .cancel) {
                 theme.cancelLanguageChange()
             }
-            Button("Restart Now") {
+            Button(l10n.restartNow) {
                 theme.applyLanguageChange()
             }
         } message: {
             let langName = theme.pendingLocale == .chinese ? "中文" : "English"
-            Text("Changing the language to \(langName) requires restarting Polaris. Restart now?")
+            Text(l10n.changeLanguageRestart(langName))
         }
     }
 
@@ -87,10 +88,10 @@ struct SettingsView: View {
                             .foregroundColor(theme.isDarkMode ? .accentPrimary : .accentCyan)
                     }
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(theme.isDarkMode ? "Dark Mode" : "Light Mode")
+                        Text(theme.isDarkMode ? l10n.darkMode : l10n.lightMode)
                             .font(.subheadline.weight(.medium))
                             .foregroundColor(.textPrimary)
-                        Text(theme.isDarkMode ? "Elegant dark theme with glow effects" : "Clean light theme with soft colors")
+                        Text(theme.isDarkMode ? l10n.elegantDarkTheme : l10n.cleanLightTheme)
                             .font(.caption)
                             .foregroundColor(.textSecondary)
                     }
@@ -112,10 +113,10 @@ struct SettingsView: View {
                             .foregroundColor(.accentGreen)
                     }
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Language")
+                        Text(l10n.language)
                             .font(.subheadline.weight(.medium))
                             .foregroundColor(.textPrimary)
-                        Text("Choose your preferred language")
+                        Text(l10n.chooseLanguage)
                             .font(.caption)
                             .foregroundColor(.textSecondary)
                     }
@@ -154,10 +155,10 @@ struct SettingsView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Aurora & Meteor Effects")
+                    Text(l10n.auroraEffect)
                         .font(.subheadline.weight(.medium))
                         .foregroundColor(.textPrimary)
-                    Text("Dynamic background effects (dark mode only)")
+                    Text(l10n.dynamicBgEffects)
                         .font(.caption)
                         .foregroundColor(.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -178,7 +179,7 @@ struct SettingsView: View {
     private var providerPicker: some View {
         GlassCard {
             VStack(alignment: .leading, spacing: 12) {
-                Text("AI Provider")
+                Text(l10n.aiProvider)
                     .font(.headline)
                     .foregroundColor(.textPrimary)
 
@@ -204,7 +205,7 @@ struct SettingsView: View {
         GlassCard {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("API Key")
+                    Text(l10n.apiKey)
                         .font(.headline)
                         .foregroundColor(.textPrimary)
 
@@ -214,24 +215,24 @@ struct SettingsView: View {
                         Circle()
                             .fill(hasKeyForCurrentProvider ? Color.statusCompleted : Color.statusPending)
                             .frame(width: 6, height: 6)
-                        Text(hasKeyForCurrentProvider ? "Configured" : "Not configured")
+                        Text(hasKeyForCurrentProvider ? l10n.apiKeyConfigured : l10n.notConfigured)
                             .font(.caption)
                             .foregroundColor(.textSecondary)
                     }
                 }
 
                 HStack(spacing: 8) {
-                    SecureField("Enter your \(selectedProvider.displayName) API key...", text: keyBinding)
+                    SecureField(l10n.enterAPIKey(selectedProvider.displayName), text: keyBinding)
                         .textFieldStyle(.plain)
                         .padding(10)
                         .glass(cornerRadius: 8)
                         .font(.system(.body, design: .monospaced))
 
-                    GlowButton(title: "Save", systemImage: "checkmark", action: {
+                    GlowButton(title: l10n.save, systemImage: "checkmark", action: {
                         showingKeyAlert = true
                     }, glowColor: .accentPrimary)
 
-                    GlowButton(title: "Clear", action: {
+                    GlowButton(title: l10n.clear, action: {
                         setKeyForCurrentProvider("")
                     }, isPrimary: false)
                 }
@@ -240,7 +241,7 @@ struct SettingsView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundColor(.statusCompleted)
-                        Text("API key saved for \(selectedProvider.displayName)")
+                        Text(l10n.apiKeySaved(selectedProvider.displayName))
                             .font(.caption)
                             .foregroundColor(.textSecondary)
                     }
@@ -270,10 +271,10 @@ struct SettingsView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("AI Auto-Advance Progress")
+                    Text(l10n.autoAdvance)
                         .font(.subheadline.weight(.medium))
                         .foregroundColor(.textPrimary)
-                    Text("AI analyzes each daily log and automatically updates per-phase progress")
+                    Text(l10n.autoAdvanceDesc)
                         .font(.caption)
                         .foregroundColor(.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -293,7 +294,7 @@ struct SettingsView: View {
     private var modelSection: some View {
         GlassCard {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Model")
+                Text(l10n.model)
                     .font(.headline)
                     .foregroundColor(.textPrimary)
 
@@ -303,12 +304,12 @@ struct SettingsView: View {
                         .padding(10)
                         .glass(cornerRadius: 8)
 
-                    GlowButton(title: "Reset", action: {
+                    GlowButton(title: l10n.reset, action: {
                         setModelForCurrentProvider(selectedProvider.defaultModel)
                     }, isPrimary: false)
                 }
 
-                Text("Custom Base URL (optional)")
+                Text(l10n.customBaseURL)
                     .font(.headline)
                     .foregroundColor(.textPrimary)
 
@@ -329,10 +330,10 @@ struct SettingsView: View {
                 .foregroundColor(.accentPrimary)
                 .font(.title3)
             VStack(alignment: .leading, spacing: 4) {
-                Text("Your API keys are stored securely on your device")
+                Text(l10n.keysStoredSecurely)
                     .font(.caption.weight(.medium))
                     .foregroundColor(.textSecondary)
-                Text("Keys are sent directly to the AI provider and are never shared with third parties.")
+                Text(l10n.keysNeverShared)
                     .font(.caption2)
                     .foregroundColor(.textTertiary)
             }

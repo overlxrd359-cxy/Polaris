@@ -51,11 +51,13 @@
 <td width="50%">
 
 ### 🧠 AI 智能规划
+
 - **自由文本输入** — AI 自动识别时间点、模块和任务
 - 支持 **OpenAI · Gemini · DeepSeek**（自带 API Key）
 - **流式 AI 对话**，自动注入计划上下文
 
 ### 📊 精细进度追踪
+
 - **每个阶段独立进度**（0%–100%），而非仅 完成/未完成
 - **AI 自动推进**：分析每日日志，自动更新各阶段进度
 - **加权平均算法**按阶段天数计算整体进度
@@ -64,12 +66,14 @@
 <td width="50%">
 
 ### 🎨 高级感设计
+
 - **毛玻璃质感** + RGB 流光特效
 - **深色/浅色**双模式 + 极光流星动态背景
 - **鼠标拖尾粒子** + 自定义光晕光标
 - **中英文双语**支持
 
 ### 🔒 安全可靠
+
 - **macOS 钥匙串**加密存储密码
 - **多账户**支持，一键切换
 - **自动登录** — 记住我
@@ -154,21 +158,22 @@ Polaris/
 
 ## 🛠 技术栈
 
-| 层级 | 技术 |
-|-------|-----------|
-| **UI** | SwiftUI（原生） |
+| 层级            | 技术                              |
+| --------------- | --------------------------------- |
+| **UI**          | SwiftUI（原生）                   |
 | **AppKit 桥接** | NSViewRepresentable（光标、窗口） |
-| **数据** | Core Data（4 实体，级联删除） |
-| **AI** | URLSession + SSE 流式 |
-| **安全** | macOS 钥匙串（Security 框架） |
-| **触觉** | NSHapticFeedbackManager |
-| **最低系统** | macOS 14 Sonoma+ |
+| **数据**        | Core Data（4 实体，级联删除）     |
+| **AI**          | URLSession + SSE 流式             |
+| **安全**        | macOS 钥匙串（Security 框架）     |
+| **触觉**        | NSHapticFeedbackManager           |
+| **最低系统**    | macOS 14 Sonoma+                  |
 
 ---
 
 ## 🚀 快速开始
 
 ### 环境要求
+
 - macOS 14 (Sonoma) 或更高版本
 - Xcode 15.2+
 - 以下任一 API Key：[OpenAI](https://platform.openai.com) · [Google AI](https://aistudio.google.com) · [DeepSeek](https://platform.deepseek.com)
@@ -187,6 +192,7 @@ open Polaris.xcodeproj
 ```
 
 ### 首次使用
+
 1. 🔑 在极光登录界面**创建账号**
 2. ☑️ 勾选**"记住我"**开启自动登录
 3. ⚙️ 进入**设置** → 添加 AI 提供商 API Key
@@ -219,7 +225,7 @@ open Polaris.xcodeproj
 ---
 
 <p align="center">
-  <sub>献给每一位规划者、学习者和追梦人 ❤️</sub>
+  <sub>献给每一位探索者、学习者和追梦人 ❤️</sub>
   <br><br>
   <sub>⭐ 如果这个项目对你有帮助，给个 Star 吧！</sub>
 </p>

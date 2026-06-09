@@ -7,6 +7,7 @@ struct AIChatView: View {
     @StateObject private var viewModel: AIChatViewModel
     @Environment(\.dismiss) private var dismiss
     @FocusState private var isInputFocused: Bool
+    private var l10n: L10n { L10n() }
 
     init(plan: PlanEntity) {
         _viewModel = StateObject(wrappedValue: AIChatViewModel(plan: plan))
@@ -54,10 +55,10 @@ struct AIChatView: View {
             }
 
             VStack(alignment: .leading, spacing: 1) {
-                Text("Polaris AI")
+                Text(l10n.polarisAI)
                     .font(.headline)
                     .foregroundColor(.textPrimary)
-                Text(viewModel.hasAPIKey ? "Ask me anything about your plan" : "API key required — configure in Settings")
+                Text(viewModel.hasAPIKey ? l10n.askAboutPlanSubtitle : l10n.apiKeyRequiredSubtitle)
                     .font(.caption)
                     .foregroundColor(.textSecondary)
             }
@@ -82,7 +83,7 @@ struct AIChatView: View {
 
     private var quickActions: some View {
         VStack(spacing: 10) {
-            Text("Suggested Questions")
+            Text(l10n.suggestedQuestions)
                 .font(.caption)
                 .foregroundColor(.textTertiary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -90,17 +91,17 @@ struct AIChatView: View {
             HStack(spacing: 8) {
                 QuickActionChip(
                     icon: "sun.max",
-                    label: "Today's focus",
+                    label: l10n.todayFocus,
                     action: { viewModel.askAboutToday() }
                 )
                 QuickActionChip(
                     icon: "forward",
-                    label: "Next steps",
+                    label: l10n.nextSteps,
                     action: { viewModel.askNextSteps() }
                 )
                 QuickActionChip(
                     icon: "heart",
-                    label: "Encourage me",
+                    label: l10n.encourageMe,
                     action: { viewModel.askForEncouragement() }
                 )
             }
@@ -140,7 +141,7 @@ struct AIChatView: View {
                             HStack(spacing: 6) {
                                 ProgressView()
                                     .scaleEffect(0.7)
-                                Text("Thinking...")
+                                Text(l10n.thinking)
                                     .font(.caption)
                                     .foregroundColor(.textTertiary)
                             }
@@ -200,7 +201,7 @@ struct AIChatView: View {
             NeonDivider(opacity: 0.3)
 
             HStack(spacing: 10) {
-                TextField("Ask about your plan...", text: $viewModel.inputText)
+                TextField(l10n.askAboutPlan, text: $viewModel.inputText)
                     .textFieldStyle(.plain)
                     .font(.callout)
                     .foregroundColor(.textPrimary)

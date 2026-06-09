@@ -9,6 +9,7 @@ struct AccountMenuView: View {
     @State private var showChangePassword = false
     @State private var showSwitchAccount = false
     @State private var showDeleteConfirm = false
+    private var l10n: L10n { L10n() }
 
     var body: some View {
         Button(action: { showPopover.toggle() }) {
@@ -30,7 +31,7 @@ struct AccountMenuView: View {
                         .foregroundColor(.white)
                 }
 
-                Text(auth.currentUser?.displayName ?? auth.currentUser?.username ?? "User")
+                Text(auth.currentUser?.displayName ?? auth.currentUser?.username ?? l10n.user)
                     .font(.caption.weight(.medium))
                     .foregroundColor(.textSecondary)
 
@@ -52,20 +53,20 @@ struct AccountMenuView: View {
         .sheet(isPresented: $showSwitchAccount) {
             SwitchAccountView()
         }
-        .alert("Delete Account", isPresented: $showDeleteConfirm) {
-            Button("Cancel", role: .cancel) {}
-            Button("Delete Forever", role: .destructive) {
+        .alert(l10n.deleteAccount, isPresented: $showDeleteConfirm) {
+            Button(l10n.cancel, role: .cancel) {}
+            Button(l10n.deleteForever, role: .destructive) {
                 _ = auth.deleteAccount()
             }
         } message: {
-            Text("This will permanently delete your account and all plans. This cannot be undone.")
+            Text(l10n.deleteAccountConfirm)
         }
     }
 
     // MARK: - Avatar Initial
 
     private var avatarInitial: String {
-        let name = auth.currentUser?.displayName ?? auth.currentUser?.username ?? "U"
+        let name = auth.currentUser?.displayName ?? auth.currentUser?.username ?? l10n.user
         return String(name.prefix(1)).uppercased()
     }
 
@@ -92,7 +93,7 @@ struct AccountMenuView: View {
                 }
                 .padding(.top, 16)
 
-                Text(auth.currentUser?.displayName ?? "User")
+                Text(auth.currentUser?.displayName ?? l10n.user)
                     .font(.headline)
                     .foregroundColor(.textPrimary)
 
@@ -100,7 +101,7 @@ struct AccountMenuView: View {
                     .font(.caption)
                     .foregroundColor(.textSecondary)
 
-                Text("Member since \(auth.currentUser?.createdAt?.formatted(date: .abbreviated, time: .omitted) ?? "")")
+                Text(l10n.memberSince(auth.currentUser?.createdAt?.formatted(date: .abbreviated, time: .omitted) ?? ""))
                     .font(.caption2)
                     .foregroundColor(.textTertiary)
             }
@@ -111,26 +112,26 @@ struct AccountMenuView: View {
 
             // Menu items
             VStack(spacing: 2) {
-                MenuItem(icon: "arrow.left.arrow.right", label: "Switch Account", action: {
+                MenuItem(icon: "arrow.left.arrow.right", label: l10n.switchAccount, action: {
                     showPopover = false
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                         showSwitchAccount = true
                     }
                 })
 
-                MenuItem(icon: "key", label: "Change Password", action: {
+                MenuItem(icon: "key", label: l10n.changePassword, action: {
                     showPopover = false
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                         showChangePassword = true
                     }
                 })
 
-                MenuItem(icon: "rectangle.portrait.and.arrow.right", label: "Sign Out", action: {
+                MenuItem(icon: "rectangle.portrait.and.arrow.right", label: l10n.signOut, action: {
                     showPopover = false
                     auth.logout()
                 }, isDestructive: false)
 
-                MenuItem(icon: "trash", label: "Delete Account", action: {
+                MenuItem(icon: "trash", label: l10n.deleteAccount, action: {
                     showPopover = false
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                         showDeleteConfirm = true
@@ -193,11 +194,12 @@ struct ChangePasswordView: View {
     @State private var confirmPassword = ""
     @State private var localError: String?
     @State private var showSuccess = false
+    private var l10n: L10n { L10n() }
 
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                Text("Change Password")
+                Text(l10n.changePassword)
                     .font(.title2.weight(.bold))
                     .foregroundColor(.textPrimary)
                 Spacer()
@@ -209,24 +211,24 @@ struct ChangePasswordView: View {
 
             VStack(spacing: 16) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Current Password").font(.caption).foregroundColor(.textSecondary)
-                    SecureField("Enter current password", text: $currentPassword)
+                    Text(l10n.currentPassword).font(.caption).foregroundColor(.textSecondary)
+                    SecureField(l10n.enterCurrentPassword, text: $currentPassword)
                         .textFieldStyle(.plain)
                         .padding(10)
                         .glass(cornerRadius: 8)
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("New Password").font(.caption).foregroundColor(.textSecondary)
-                    SecureField("Enter new password", text: $newPassword)
+                    Text(l10n.newPassword).font(.caption).foregroundColor(.textSecondary)
+                    SecureField(l10n.enterNewPassword, text: $newPassword)
                         .textFieldStyle(.plain)
                         .padding(10)
                         .glass(cornerRadius: 8)
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Confirm New Password").font(.caption).foregroundColor(.textSecondary)
-                    SecureField("Re-enter new password", text: $confirmPassword)
+                    Text(l10n.confirmNewPassword).font(.caption).foregroundColor(.textSecondary)
+                    SecureField(l10n.reenterNewPassword, text: $confirmPassword)
                         .textFieldStyle(.plain)
                         .padding(10)
                         .glass(cornerRadius: 8)
@@ -241,12 +243,12 @@ struct ChangePasswordView: View {
                 if showSuccess {
                     HStack(spacing: 6) {
                         Image(systemName: "checkmark.circle.fill").foregroundColor(.statusCompleted)
-                        Text("Password changed!").foregroundColor(.textSecondary)
+                        Text(l10n.passwordChanged).foregroundColor(.textSecondary)
                     }
                     .font(.caption)
                 }
 
-                GlowButton(title: "Update Password", systemImage: "key", action: {
+                GlowButton(title: l10n.updatePassword, systemImage: "key", action: {
                     handleChange()
                 }, glowColor: .accentPrimary)
             }
@@ -258,7 +260,7 @@ struct ChangePasswordView: View {
 
     private func handleChange() {
         guard newPassword == confirmPassword else {
-            localError = "Passwords don't match."
+            localError = l10n.passwordsDontMatch
             return
         }
         if auth.changePassword(currentPassword: currentPassword, newPassword: newPassword) {
@@ -279,11 +281,12 @@ struct SwitchAccountView: View {
 
     @State private var switchUsername = ""
     @State private var switchPassword = ""
+    private var l10n: L10n { L10n() }
 
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                Text("Switch Account")
+                Text(l10n.switchAccount)
                     .font(.title2.weight(.bold))
                     .foregroundColor(.textPrimary)
                 Spacer()
@@ -294,22 +297,22 @@ struct SwitchAccountView: View {
             NeonDivider()
 
             VStack(spacing: 16) {
-                Text("Enter credentials for the account you want to switch to.")
+                Text(l10n.enterCredentialsPrompt)
                     .font(.caption)
                     .foregroundColor(.textSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Username").font(.caption).foregroundColor(.textSecondary)
-                    TextField("Username", text: $switchUsername)
+                    Text(l10n.username).font(.caption).foregroundColor(.textSecondary)
+                    TextField(l10n.username, text: $switchUsername)
                         .textFieldStyle(.plain)
                         .padding(10)
                         .glass(cornerRadius: 8)
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Password").font(.caption).foregroundColor(.textSecondary)
-                    SecureField("Password", text: $switchPassword)
+                    Text(l10n.password).font(.caption).foregroundColor(.textSecondary)
+                    SecureField(l10n.password, text: $switchPassword)
                         .textFieldStyle(.plain)
                         .padding(10)
                         .glass(cornerRadius: 8)
@@ -319,7 +322,7 @@ struct SwitchAccountView: View {
                     Text(error).font(.caption).foregroundColor(.accentPink)
                 }
 
-                GlowButton(title: "Switch", systemImage: "arrow.left.arrow.right", action: {
+                GlowButton(title: l10n.switchButton, systemImage: "arrow.left.arrow.right", action: {
                     if auth.login(username: switchUsername, password: switchPassword) {
                         HapticManager.strongTap()
                         dismiss()
